@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乖乖 × NVIDIA 綠色信仰的終極結盟</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+
+        :root {
+            --nv-green: #76b900;
+            --nv-green-hover: #88d400;
+            --dark-bg: #050505;
+            --panel-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 80% 30%, rgba(118, 185, 0, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(118, 185, 0, 0.05) 0%, transparent 40%);
+        }
+
+        /* 導覽列 Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(118, 185, 0, 0.3);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo .kuai { color: #ff3333; background: #fff; padding: 2px 8px; border-radius: 20px; font-size: 20px;}
+        .logo .nv { color: var(--nv-green); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-item {
+            position: relative;
+            cursor: pointer;
+            padding: 10px 0;
+            font-weight: 700;
+            color: #ddd;
+            transition: color 0.3s;
+        }
+
+        .nav-item:hover {
+            color: var(--nv-green);
+        }
+
+        /* 下拉選單 Dropdown */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid var(--nv-green);
+            border-radius: 8px;
+            min-width: 160px;
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(118, 185, 0, 0.2);
+        }
+
+        .nav-item.active .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown li {
+            list-style: none;
+        }
+
+        .dropdown li a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .dropdown li a:hover {
+            background: rgba(118, 185, 0, 0.2);
+            color: var(--nv-green);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+        }
+        
+        .icon {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--nv-green);
+            color: #000;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* 主視覺區 Hero Section */
+        .hero {
+            margin-top: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 5%;
+            min-height: 80vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-title-top {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hero-title-main {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--nv-green);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 0 20px rgba(118, 185, 0, 0.4);
+        }
+
+        .hero-subtitle {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: inline-block;
+            border-top: 2px solid #555;
+            border-bottom: 2px solid #555;
+            padding: 10px 0;
+            width: 100%;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--nv-green);
+            color: #000;
+            border: none;
+            box-shadow: 0 0 15px rgba(118, 185, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--nv-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(118, 185, 0, 0.6);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--nv-green);
+            border: 2px solid var(--nv-green);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(118, 185, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-visuals {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .mockup-container {
+            width: 100%;
+            height: 500px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="100%" height="100%" fill="none" stroke="%2376b900" stroke-width="2" stroke-dasharray="10 10"/><text x="50%" y="50%" fill="%2376b900" font-size="24" font-family="sans-serif" text-anchor="middle" alignment-baseline="middle">聯名商品視覺展示區</text></svg>') no-repeat center center;
+            background-size: cover;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+        }
+                .mockup-container img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              border-radius: 20px;
+              display: block;
+               }
+
+        /* 特色區 Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 50px 5%;
+            border-top: 1px solid #222;
+        }
+
+        .feature-card {
+            background: var(--panel-bg);
+            border: 1px solid #333;
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .feature-card:hover {
+            border-color: var(--nv-green);
+            box-shadow: 0 10px 30px rgba(118, 185, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--nv-green);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            color: var(--nv-green);
+            font-size: 24px;
+        }
+
+        .feature-text h3 {
+            font-size: 20px;
+            color: var(--nv-green);
+            margin-bottom: 10px;
+        }
+
+        .feature-text p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* 見證感言 Testimonial Video Section */
+        .testimonial {
+            padding: 80px 5%;
+            background: linear-gradient(180deg, #050505 0%, #11150c 100%);
+            border-top: 1px solid rgba(118, 185, 0, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--nv-green);
+        }
+
+        .testimonial-container {
+            display: flex;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .video-wrapper {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #222;
+            position: relative;
+            background: #000;
+            /* 保持比例 */
+            aspect-ratio: 16 / 9;
+        }
+
+        /* 如果是 iframe 嵌入，需要這段設定 */
+        .video-wrapper iframe, .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border: none;
+        }
+
+        .video-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            box-shadow: inset 0 0 20px rgba(118, 185, 0, 0.2);
+            pointer-events: none;
+        }
+
+        .script-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .script-content h4 {
+            color: var(--nv-green);
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .script-box {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 20px;
+        }
+
+        /* 滾動條美化 */
+        .script-box::-webkit-scrollbar { width: 6px; }
+        .script-box::-webkit-scrollbar-track { background: #111; border-radius: 10px; }
+        .script-box::-webkit-scrollbar-thumb { background: #444; border-radius: 10px; }
+        .script-box::-webkit-scrollbar-thumb:hover { background: var(--nv-green); }
+
+        .script-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #333;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s;
+        }
+
+        .script-box p:hover {
+            border-left-color: var(--nv-green);
+            background: rgba(118, 185, 0, 0.05);
+            color: #fff;
+        }
+
+        @media (max-width: 992px) {
+            .hero, .testimonial-container, .features {
+                flex-direction: column;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .hero-title-main { font-size: 40px; }
+            .nav-links { display: none; /* 簡易處理行動版隱藏 */ }
+            .video-wrapper { aspect-ratio: auto; min-height: 300px;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">
+            <span class="kuai">乖乖</span> × <span class="nv">NVIDIA</span>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item">
+                首頁
+                <ul class="dropdown">
+                    <li><a href="#">最新消息</a></li>
+                    <li><a href="#">熱門活動</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                聯名商品
+                <ul class="dropdown">
+                    <li><a href="#">乖乖聯名顯卡</a></li>
+                    <li><a href="#">限定版奶油椰子乖乖</a></li>
+                    <li><a href="#">信仰周邊</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                活動資訊
+                <ul class="dropdown">
+                    <li><a href="#">新品發佈會</a></li>
+                    <li><a href="#">線上抽獎活動</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                技術特色
+                <ul class="dropdown">
+                    <li><a href="#">Ada Lovelace 架構</a></li>
+                    <li><a href="#">散熱技術</a></li>
+                    <li><a href="#">乖乖玄學護體</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                品牌故事
+                <ul class="dropdown">
+                    <li><a href="#">NVIDIA 歷史</a></li>
+                    <li><a href="#">乖乖的由來</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                FAQ
+                <ul class="dropdown">
+                    <li><a href="#">常見問題</a></li>
+                    <li><a href="#">聯絡我們</a></li>
+                </ul>
+            </li>
+        </ul>
+        <div class="header-icons">
+            <div class="icon">👤</div>
+            <div class="icon">
+                🛒
+                <span class="cart-badge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-title-top">
+                <span style="color:#ff3333; font-weight:900; font-size:40px;">乖乖</span> × <span style="color:#76b900;">NVIDIA</span>
+            </div>
+            <h1 class="hero-title-main">綠色信仰的終極結盟</h1>
+            <div class="hero-subtitle">
+                <span style="color: #555;">══</span> 最強算力的守護神 <span style="color: #555;">══</span>
+            </div>
+            <p class="hero-desc">
+                童年經典 × 科技巔峰，當乖乖遇上 NVIDIA，<br>
+                我們不只守護你的零食櫃，更守護你的每一次運算。<br>
+                穩定、強悍、綠色信仰，成就最強算力的守護神！
+            </p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">立即探索 →</a>
+                <a href="#" class="btn btn-outline">聯名亮點 →</a>
+            </div>
+        </div>
+        <div class="hero-visuals">
+    <!-- 佔位符代替圖片 -->
+    <div class="mockup-container">
+        <img src="product.png" alt="聯名商品展示">
+    </div>
+</div>    
+</section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <div class="feature-text">
+                <h3>AI 算力加持</h3>
+                <p>結合 NVIDIA Ada Lovelace 架構，帶來極致效能與 AI 加速，讓每一次運算都更快、更聰明。</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <div class="feature-text">
+                <h3>機房守護神</h3>
+                <p>乖乖保佑，穩定運行不當機！專為 24/7 高負載環境打造，讓你的機房穩如泰山。</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <div class="feature-text">
+                <h3>聯名限量包裝</h3>
+                <p>經典乖乖外觀 × 未來科技美學，限量聯名包裝，收藏價值爆表，送禮自用兩相宜！</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Video Section -->
+    <section class="testimonial">
+        <h2 class="section-title">顧客見證 <span>感言</span></h2>
+        
+        <div class="testimonial-container">
+            <!-- 影片播放區 -->
+            <div class="video-wrapper">
+                <!-- 預設提供一個本機影片的嵌入範例 -->
+                <video controls>
+                    <source src= kuaikuainvidiawebsite.mp4 type="video/mp4">
+                    您的瀏覽器不支援影片播放。
+                </video>
+            </div>
+
+            <!-- 臺詞文案區 -->
+            <div class="script-content">
+                <h4>🎙️ 機房小精靈 - 小綠的真實心聲</h4>
+                <div class="script-box">
+                    <p>「哈囉大家好！我是小綠，同事們私底下都叫我『機房小精靈』。其實我的真實身分，是掌管公司好幾百台 AI 伺服器的維運經理喔！每天穿梭在冷冰冰的機櫃之間，細心照顧這些裝載著頂級 NVIDIA GEFORCE RTX 4090 顯示卡的『算力寶寶』們，確保它們天天頭好壯壯、綠燈常亮，就是我最重要的日常任務！」</p>
+                    
+                    <p>「大家都知道，現在 AI 運算的需求超級龐大，只要一跑起模型訓練，伺服器就會進入 24 小時不間斷的高負載狀態。說真的，看著儀表板上的溫度和運算量狂飆，我也會跟著心驚膽跳，超怕突然哪個環節罷工！雖然機房裡一直都有放傳統的綠色乖乖祈求平安，但隨著硬體不斷升級成最新架構的算力巨獸，我總覺得心裡不太踏實，好像需要更『強大、更科技』的神力加持，才能徹底鎮住這個大場面啊！」</p>
+                    
+                    <p>「所以，當我第一眼看到這包『乖乖 × NVIDIA 聯名限定版』時，眼睛瞬間就亮了！我滿懷恭敬地把這包充滿『未來科技美學』的乖乖，輕輕放在伺服器散熱孔上方的專屬 VIP 位。放上去的那一瞬間，看著包裝上代表極致效能的 NVIDIA 標誌，和我們最熟悉的乖乖笑臉同框，我彷彿真的感覺到有一股強大的『AI 算力加持』波長，正溫柔又堅定地在整個機房裡蔓延開來！」</p>
+                    
+                    <p>「這感覺真的超級無敵棒！自從換上這款最強聯名的『機房守護神』後，不管我丟多少複雜的高負載運算任務進去，寶寶們就是乖乖聽話、順暢運算，完全不當機！這已經不只是玄學了，根本是『最強算力』與『綠色信仰』的終極結盟呀！現在我每天走出機房都覺得腳步超輕盈、超有安全感，這款聯名包裝絕對是我們所有 IT 人的心靈救贖，必須手刀收藏起來！」</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 腳本：讓選項點擊可以展開 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    // 如果點擊的是子連結，不處理
+                    if(e.target.tagName.toLowerCase() === 'a') return;
+                    
+                    // 關閉其他已展開的選單
+                    navItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // 切換當前選單的狀態
+                    item.classList.toggle('active');
+                });
+            });
+
+            // 點擊空白處關閉選單
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.nav-item')) {
+                    navItems.forEach(item => item.classList.remove('active'));
+                }
+            });
+        });
+    </script>
+</body>
+</html>
